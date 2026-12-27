@@ -17,7 +17,7 @@ def main() -> int:
         description="РусКодъ — программирование с достоинством, сударь.",
     )
     parser.add_argument("--version", action="version", version=f"РусКодъ {__version__}")
-    parser.add_argument("file", help="путь к файлу .rsk")
+    parser.add_argument("file", help="путь к файлу .ruspy или .rsk")
     args = parser.parse_args()
 
     try:
