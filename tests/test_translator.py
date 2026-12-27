@@ -9,10 +9,10 @@ def test_keywords_are_translated():
 
 
 def test_strings_and_comments_are_not_translated():
-    source = "# ежели это комментарий\nтекст = 'ежели'\n"
+    source = "# если это комментарий\nтекст = 'если'\n"
     result = translate(source)
-    assert "# ежели это комментарий" in result
-    assert "'ежели'" in result
+    assert "# если это комментарий" in result
+    assert "'если'" in result
 
 
 def test_function_and_return():
@@ -26,3 +26,28 @@ def test_else_if_is_translated():
     source = "ежели Истинно:\n    молвить('да')\nиначе_ежели Ложно:\n    молвить('нет')\n"
     result = translate(source)
     assert "elif False:" in result
+
+
+def test_new_thematic_keywords_are_translated():
+    source = (
+        "если Принято:\n"
+        "    поручение привет():\n"
+        "        отчитаться 'Привет, товарищ!'\n"
+        "иначе_если Отклонено:\n"
+        "    пока Не_назначено:\n"
+        "        остановить\n"
+    )
+    result = translate(source)
+    assert "if True:" in result
+    assert "def привет():" in result
+    assert "return 'Привет, товарищ!'" in result
+    assert "elif False:" in result
+    assert "while None:" in result
+    assert "break" in result
+
+
+def test_old_keywords_remain_supported():
+    source = "ежели Истинно:\n    пожаловать_назад Пусто\n"
+    result = translate(source)
+    assert "if True:" in result
+    assert "return None" in result
