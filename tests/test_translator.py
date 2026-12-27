@@ -20,3 +20,9 @@ def test_function_and_return():
     result = translate(source)
     assert "def сумма" in result
     assert "return а + б" in result
+
+
+def test_else_if_is_translated():
+    source = "ежели Истинно:\n    молвить('да')\nиначе_ежели Ложно:\n    молвить('нет')\n"
+    result = translate(source)
+    assert "elif False:" in result
