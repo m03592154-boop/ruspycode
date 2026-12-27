@@ -104,7 +104,7 @@ struct ContentView: View {
 
             Spacer()
 
-            Text("F5 · ЗАПУСК")
+            Text("⌘R · ЗАПУСК")
                 .font(.system(size: 10, weight: .medium, design: .monospaced))
                 .foregroundStyle(.secondary)
         }
