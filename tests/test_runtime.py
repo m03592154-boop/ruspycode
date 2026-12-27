@@ -9,3 +9,33 @@ def test_function_runs(capsys):
 def test_condition_runs(capsys):
     execute("ежели Истинно:\n    молвить('Ура!')\nиначе:\n    молвить('Нет')")
     assert capsys.readouterr().out.strip() == "Ура!"
+
+
+def test_for_range_runs(capsys):
+    execute("для число в диапазон(3):\n    молвить(число)")
+    assert capsys.readouterr().out.strip().splitlines() == ["0", "1", "2"]
+
+
+def test_for_range_with_start_and_step(capsys):
+    execute("для число в диапазон(2, 7, 2):\n    молвить(число)")
+    assert capsys.readouterr().out.strip().splitlines() == ["2", "4", "6"]
+
+
+def test_while_and_loop_control(capsys):
+    source = (
+        "счёт = 0\n"
+        "доколе счёт < 6:\n"
+        "    счёт = счёт + 1\n"
+        "    ежели счёт == 2:\n"
+        "        продолжить\n"
+        "    ежели счёт == 5:\n"
+        "        прервать\n"
+        "    молвить(счёт)"
+    )
+    execute(source)
+    assert capsys.readouterr().out.strip().splitlines() == ["1", "3", "4"]
+
+
+def test_russian_collection_helpers(capsys):
+    execute("молвить(сумма([1, 2, 3]), длина([4, 5]))")
+    assert capsys.readouterr().out.strip() == "6 2"
