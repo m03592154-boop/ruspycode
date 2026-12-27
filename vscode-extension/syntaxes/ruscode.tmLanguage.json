@@ -1,0 +1,44 @@
+{
+  "scopeName": "source.ruscode",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#numbers" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [{ "name": "comment.line.number-sign.ruscode", "match": "#.*$" }]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.double.ruscode", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.ruscode", "match": "\\\\." }] },
+        { "name": "string.quoted.single.ruscode", "begin": "'", "end": "'", "patterns": [{ "name": "constant.character.escape.ruscode", "match": "\\\\." }] }
+      ]
+    },
+    "keywords": {
+      "patterns": [{
+        "name": "keyword.control.ruscode",
+        "match": "\\b(если|иначе_если|иначе|пока|для|в|остановить|следующий_шаг|поручение|коллектив|отчитаться|подключить|из|как|попробовать|исключение|наконец|возбудить|утвердить|удалить|глобально|не_локально|ничего_не_делать|асинхронно|ожидать|с|и|или|не|есть)\\b"
+      }]
+    },
+    "constants": {
+      "patterns": [{ "name": "constant.language.ruscode", "match": "\\b(Принято|Отклонено|Не_назначено)\\b" }]
+    },
+    "builtins": {
+      "patterns": [{
+        "name": "support.function.builtin.ruscode",
+        "match": "\\b(доложить|запросить|пятилетка|диапазон|численность|длина|перечислить|сочетать|обратить|список|кортеж|словарь|множество|отсортировать|упорядочить|сумма|минимум|максимум|модуль|округлить|целое|дробное|строка|булево|тип|молвить|осведомиться)\\b(?=\\s*\\()"
+      }]
+    },
+    "numbers": {
+      "patterns": [{ "name": "constant.numeric.ruscode", "match": "\\b[0-9]+(\\.[0-9]+)?\\b" }]
+    },
+    "functions": {
+      "patterns": [{ "name": "entity.name.function.ruscode", "match": "\\b[\\p{L}_][\\p{L}\\p{N}_]*(?=\\s*\\()" }]
+    }
+  }
+}
