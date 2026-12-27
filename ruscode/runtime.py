@@ -1,25 +1,47 @@
 """Исполнение программ РусКода поверх Python."""
 from __future__ import annotations
+
 from pathlib import Path
 from typing import Any
+
 from .translator import translate
 
+
 BUILTINS = {
-    # Ввод и вывод
-    "молвить": print, "осведомиться": input,
-    # Циклы и перебор
-    "диапазон": range, "перечислить": enumerate,
-    "сочетать": zip, "обратить": reversed,
+    # Доклад и запрос данных
+    "молвить": print,
+    "осведомиться": input,
+    "доложить": print,
+    "запросить": input,
+    # Перебор и планирование
+    "диапазон": range,
+    "пятилетка": range,
+    "перечислить": enumerate,
+    "сочетать": zip,
+    "обратить": reversed,
     # Коллекции
-    "длина": len, "список": list, "кортеж": tuple,
-    "словарь": dict, "множество": set, "отсортировать": sorted,
+    "длина": len,
+    "численность": len,
+    "список": list,
+    "кортеж": tuple,
+    "словарь": dict,
+    "множество": set,
+    "отсортировать": sorted,
+    "упорядочить": sorted,
     # Математика
-    "сумма": sum, "минимум": min, "максимум": max,
-    "модуль": abs, "округлить": round,
+    "сумма": sum,
+    "минимум": min,
+    "максимум": max,
+    "модуль": abs,
+    "округлить": round,
     # Преобразование типов
-    "целое": int, "дробное": float, "строка": str,
-    "булево": bool, "тип": type,
+    "целое": int,
+    "дробное": float,
+    "строка": str,
+    "булево": bool,
+    "тип": type,
 }
+
 
 def execute(source: str, filename: str = "<строка РусКода>") -> dict[str, Any]:
     """Выполнить исходный код в отдельном пространстве имён.
@@ -34,9 +56,10 @@ def execute(source: str, filename: str = "<строка РусКода>") -> dic
     exec(compiled, namespace)
     return namespace
 
+
 def execute_file(path: str | Path) -> dict[str, Any]:
     file_path = Path(path)
     if file_path.suffix != ".rsk":
-        raise ValueError("Сударь, извольте подать файл с расширением .rsk")
+        raise ValueError("Товарищ, извольте подать файл с расширением .rsk")
     source = file_path.read_text(encoding="utf-8")
     return execute(source, str(file_path))
