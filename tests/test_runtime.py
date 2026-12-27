@@ -39,3 +39,16 @@ def test_while_and_loop_control(capsys):
 def test_russian_collection_helpers(capsys):
     execute("молвить(сумма([1, 2, 3]), длина([4, 5]))")
     assert capsys.readouterr().out.strip() == "6 2"
+
+
+def test_new_thematic_syntax_executes(capsys):
+    source = (
+        "поручение сумма_плана(числа):\n"
+        "    отчитаться сумма(числа)\n"
+        "если Принято:\n"
+        "    доложить(сумма_плана(пятилетка(1, 4)))\n"
+        "иначе:\n"
+        "    доложить('План не принят')"
+    )
+    execute(source)
+    assert capsys.readouterr().out.strip() == "6"
