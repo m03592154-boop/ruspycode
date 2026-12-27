@@ -1,0 +1,46 @@
+site_name: РусКодъ
+site_description: Почтенный справочник программиста — русский язык программирования с манерами XIX века
+site_url: https://m03592154-boop.github.io/ruspycode/
+repo_url: https://github.com/m03592154-boop/ruspycode
+repo_name: m03592154-boop/ruspycode
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: slate
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Перейти на светлую тему
+    - scheme: default
+      primary: brown
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Перейти на тёмную тему
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.tabs.link
+
+nav:
+  - Главная: index.md
+  - Начало:
+      - Установка: installation.md
+      - Первая программа: first-program.md
+  - Язык:
+      - Обзор синтаксиса: ЯЗЫК.md
+      - Команды и ключевые слова: commands.md
+  - Примеры: examples.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+
+plugins:
+  - search
