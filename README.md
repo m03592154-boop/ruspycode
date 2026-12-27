@@ -56,6 +56,11 @@ ruscode examples/hello.rsk
 ruscode examples/loops.rsk
 ```
 
+## Приложения
+
+- [РусКодъ Studio для macOS](macOS/RusCodeStudio/) — ранний SwiftUI-прототип редактора и запуска `.rsk`.
+- [РусКодъ для Windows](Windows/) — папка зарезервирована для будущей версии.
+
 ## Документация
 
 - [Руководство по языку](docs/ЯЗЫК.md)
@@ -69,7 +74,8 @@ ruscode examples/loops.rsk
 - [ ] Лексер и полноценный парсер
 - [ ] Расширенная диагностика ошибок на русском языке
 - [ ] Стандартная библиотека
-- [ ] RusCode Studio для macOS
+- [x] Начальный прототип RusCode Studio для macOS
+- [ ] Полноценная упаковка и установка RusCode Studio
 - [ ] Установщик для macOS
 
 ## Лицензия
