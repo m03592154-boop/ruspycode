@@ -52,3 +52,12 @@ def test_new_thematic_syntax_executes(capsys):
     )
     execute(source)
     assert capsys.readouterr().out.strip() == "6"
+
+
+def test_ruspy_extension_is_accepted(tmp_path, capsys):
+    program = tmp_path / "hello.ruspy"
+    program.write_text('доложить("Привет!")', encoding="utf-8")
+    from ruscode.runtime import execute_file
+
+    execute_file(program)
+    assert capsys.readouterr().out.strip() == "Привет!"
