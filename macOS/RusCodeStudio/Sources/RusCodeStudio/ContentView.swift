@@ -12,8 +12,9 @@ struct ContentView: View {
     @State private var currentFile: URL?
     @State private var isRunning = false
 
-    private let parchment = Color(red: 0.15, green: 0.14, blue: 0.12)
-    private let bronze = Color(red: 0.72, green: 0.53, blue: 0.29)
+    private let parchment = Color(red: 0.055, green: 0.060, blue: 0.070)
+    private let editorSurface = Color(red: 0.035, green: 0.040, blue: 0.048)
+    private let bronze = Color(red: 0.66, green: 0.49, blue: 0.27)
 
     var body: some View {
         VStack(spacing: 0) {
@@ -62,7 +63,7 @@ struct ContentView: View {
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 13)
-        .background(Color.black.opacity(0.18))
+        .background(Color(red: 0.075, green: 0.080, blue: 0.092))
     }
 
     private var editor: some View {
@@ -71,13 +72,14 @@ struct ContentView: View {
                 .font(.system(size: 10, weight: .bold, design: .monospaced))
                 .tracking(1.4)
                 .foregroundStyle(bronze)
-            TextEditor(text: $source)
-                .font(.system(size: 14, weight: .regular, design: .monospaced))
-                .scrollContentBackground(.hidden)
-                .foregroundStyle(Color(red: 0.91, green: 0.88, blue: 0.80))
-                .padding(8)
-                .background(Color.black.opacity(0.24))
+            RusCodeTextEditor(text: $source)
+                .background(editorSurface)
                 .clipShape(RoundedRectangle(cornerRadius: 9))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 9)
+                        .stroke(Color.white.opacity(0.075), lineWidth: 1)
+                        .allowsHitTesting(false)
+                }
         }
         .padding(14)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -104,8 +106,13 @@ struct ContentView: View {
                     .textSelection(.enabled)
                     .padding(10)
             }
-            .background(Color.black.opacity(0.28))
+            .background(editorSurface)
             .clipShape(RoundedRectangle(cornerRadius: 9))
+            .overlay {
+                RoundedRectangle(cornerRadius: 9)
+                    .stroke(Color.white.opacity(0.075), lineWidth: 1)
+                    .allowsHitTesting(false)
+            }
         }
         .padding(14)
     }
@@ -186,6 +193,71 @@ python3 -m pip install -e ".[dev]"
                     try? FileManager.default.removeItem(at: temporaryURL)
                 }
             }
+        }
+    }
+}
+
+
+private struct RusCodeTextEditor: NSViewRepresentable {
+    @Binding var text: String
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let scrollView = NSScrollView()
+        scrollView.hasVerticalScroller = true
+        scrollView.hasHorizontalScroller = true
+        scrollView.autohidesScrollers = true
+        scrollView.drawsBackground = false
+        scrollView.borderType = .noBorder
+
+        let textView = NSTextView()
+        textView.delegate = context.coordinator
+        textView.isEditable = true
+        textView.isSelectable = true
+        textView.isRichText = false
+        textView.allowsUndo = true
+        textView.usesFindBar = true
+        textView.isAutomaticQuoteSubstitutionEnabled = false
+        textView.isAutomaticDashSubstitutionEnabled = false
+        textView.isAutomaticTextReplacementEnabled = false
+        textView.font = NSFont.monospacedSystemFont(ofSize: 14, weight: .regular)
+        textView.textColor = NSColor(red: 0.84, green: 0.86, blue: 0.89, alpha: 1)
+        textView.insertionPointColor = NSColor(red: 0.82, green: 0.65, blue: 0.39, alpha: 1)
+        textView.backgroundColor = NSColor(red: 0.035, green: 0.040, blue: 0.048, alpha: 1)
+        textView.textContainerInset = NSSize(width: 14, height: 14)
+        textView.isVerticallyResizable = true
+        textView.isHorizontallyResizable = false
+        textView.autoresizingMask = [.width]
+        textView.textContainer?.widthTracksTextView = true
+        textView.string = text
+
+        scrollView.documentView = textView
+        return scrollView
+    }
+
+    func updateNSView(_ scrollView: NSScrollView, context: Context) {
+        guard let textView = scrollView.documentView as? NSTextView else { return }
+        if textView.string != text {
+            let selectedRange = textView.selectedRange()
+            textView.string = text
+            let safeLocation = min(selectedRange.location, (text as NSString).length)
+            textView.setSelectedRange(NSRange(location: safeLocation, length: 0))
+        }
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+
+    final class Coordinator: NSObject, NSTextViewDelegate {
+        private var parent: RusCodeTextEditor
+
+        init(_ parent: RusCodeTextEditor) {
+            self.parent = parent
+        }
+
+        func textDidChange(_ notification: Notification) {
+            guard let textView = notification.object as? NSTextView else { return }
+            parent.text = textView.string
         }
     }
 }
