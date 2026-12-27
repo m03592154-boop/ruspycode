@@ -1,0 +1,53 @@
+{
+  "name": "ruscode-language",
+  "displayName": "РусьКодъ — язык программирования",
+  "description": "Подсветка синтаксиса и запуск программ РусьКодъ в Visual Studio Code.",
+  "version": "0.1.0",
+  "publisher": "ruscode",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:ruscode"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "ruscode",
+      "aliases": ["РусьКодъ", "ruscode"],
+      "extensions": [".ruspy", ".rsk"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "ruscode",
+      "scopeName": "source.ruscode",
+      "path": "./syntaxes/ruscode.tmLanguage.json"
+    }],
+    "commands": [{
+      "command": "ruscode.runFile",
+      "title": "РусьКодъ: Запустить текущий файл",
+      "category": "РусьКодъ"
+    }],
+    "keybindings": [{
+      "command": "ruscode.runFile",
+      "key": "ctrl+f5",
+      "mac": "cmd+f5",
+      "when": "editorTextFocus && editorLangId == ruscode"
+    }],
+    "menus": {
+      "editor/title": [{
+        "command": "ruscode.runFile",
+        "when": "editorLangId == ruscode",
+        "group": "navigation"
+      }],
+      "explorer/context": [{
+        "command": "ruscode.runFile",
+        "when": "resourceExtname == .ruspy || resourceExtname == .rsk",
+        "group": "navigation"
+      }]
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.26.0"
+  }
+}
