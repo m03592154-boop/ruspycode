@@ -59,7 +59,7 @@ def execute(source: str, filename: str = "<строка РусКода>") -> dic
 
 def execute_file(path: str | Path) -> dict[str, Any]:
     file_path = Path(path)
-    if file_path.suffix != ".rsk":
-        raise ValueError("Товарищ, извольте подать файл с расширением .rsk")
+    if file_path.suffix.lower() not in {".rsk", ".ruspy"}:
+        raise ValueError("Товарищ, извольте подать файл с расширением .rsk или .ruspy")
     source = file_path.read_text(encoding="utf-8")
     return execute(source, str(file_path))
