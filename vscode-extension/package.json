@@ -2,7 +2,7 @@
   "name": "ruscode-language",
   "displayName": "РусьКодъ — язык программирования",
   "description": "Подсветка синтаксиса и запуск программ РусьКодъ в Visual Studio Code.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "ruscode",
   "engines": {
     "vscode": "^1.85.0"
@@ -34,6 +34,13 @@
         "language": "ruscode",
         "scopeName": "source.ruscode",
         "path": "./syntaxes/ruscode.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "ruscode-icons",
+        "label": "РусьКодъ",
+        "path": "./file-icons-theme.json"
       }
     ],
     "commands": [

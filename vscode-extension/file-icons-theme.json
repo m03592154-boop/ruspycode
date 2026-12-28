@@ -1,0 +1,13 @@
+{
+  "$schema": "vscode://schemas/file-icon-theme",
+  "fonts": [],
+  "iconDefinitions": {
+    "_ruscode": {
+      "iconPath": "./icons/ruscode-file.svg"
+    }
+  },
+  "fileExtensions": {
+    "ruspy": "_ruscode",
+    "rsk": "_ruscode"
+  }
+}
