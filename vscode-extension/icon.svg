@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>РусьКодъ — иконка</title>
+  <g stroke="#202733" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 390V122H285C350 122 382 158 382 215C382 272 350 306 285 306H142"/>
+    <path d="M142 306L270 390"/>
+  </g>
+  <path d="M365 352H430" stroke="#C83D3D" stroke-width="24" stroke-linecap="round"/>
+  <path d="M398 320V384" stroke="#C83D3D" stroke-width="24" stroke-linecap="round"/>
+  <path d="M105 94L119 119L144 133L119 147L105 172L91 147L66 133L91 119L105 94Z" fill="#C83D3D"/>
+  <circle cx="407" cy="122" r="13" fill="#C83D3D"/>
+</svg>
