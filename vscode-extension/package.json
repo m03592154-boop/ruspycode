@@ -1,8 +1,8 @@
 {
   "name": "ruscode-language",
   "displayName": "РусьКодъ — язык программирования",
-  "description": "Подсветка синтаксиса и запуск программ РусьКодъ в Visual Studio Code.",
-  "version": "0.1.2",
+  "description": "Полноценная поддержка РусьКодъ: подсветка, создание файлов и встроенный исполнитель с автоматической подготовкой Python.",
+  "version": "0.1.3",
   "publisher": "ruscode",
   "engines": {
     "vscode": "^1.85.0"
@@ -11,7 +11,9 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onLanguage:ruscode"
+    "onLanguage:ruscode",
+    "onCommand:ruscode.runFile",
+    "onCommand:ruscode.newFile"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -48,6 +50,11 @@
         "command": "ruscode.runFile",
         "title": "РусьКодъ: Запустить текущий файл",
         "category": "РусьКодъ"
+      },
+      {
+        "command": "ruscode.newFile",
+        "title": "РусьКодъ: Создать новый файл",
+        "category": "РусьКодъ"
       }
     ],
     "keybindings": [
@@ -70,6 +77,11 @@
         {
           "command": "ruscode.runFile",
           "when": "resourceExtname == .ruspy || resourceExtname == .rsk",
+          "group": "navigation"
+        },
+        {
+          "command": "ruscode.newFile",
+          "when": "explorerResourceIsFolder",
           "group": "navigation"
         }
       ]
